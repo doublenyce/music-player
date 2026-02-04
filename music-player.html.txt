@@ -1,0 +1,129 @@
+<title>24/7 Music Player</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .player-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #3498db;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        .playlist {
+            margin-top: 30px;
+        }
+        .song {
+            padding: 10px;
+            margin: 5px 0;
+            background: #ecf0f1;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .song:hover {
+            background: #d6eaf8;
+        }
+        .now-playing {
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .volume-control {
+            margin: 20px 0;
+            text-align: center;
+        }
+        input[type="range"] {
+            width: 200px;
+        }
+        .settings {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+    </style>
+
+
+    <div class="player-container">
+        <h1>24/7 Music Player</h1>
+        
+        <div class="now-playing" id="nowPlaying">
+            Select a song to play
+        </div>
+        
+        <audio id="audioPlayer" loop=""></audio>
+        
+        <div class="controls">
+            <button id="playBtn">Play</button>
+            <button id="pauseBtn" disabled="">Pause</button>
+            <button id="stopBtn" disabled="">Stop</button>
+            <button id="prevBtn">Previous</button>
+            <button id="nextBtn">Next</button>
+        </div>
+        
+        <div class="volume-control">
+            <label for="volume">Volume: </label>
+            <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7">
+        </div>
+        
+        <div class="playlist">
+            <h2>Playlist</h2>
+            <div id="songList">
+                
+            </div>
+        </div>
+        
+        <div class="settings">
+            <h3>Settings</h3>
+            <div>
+                <input type="checkbox" id="autoPlayNext" checked="">
+                <label for="autoPlayNext">Auto-play next song</label>
+            </div>
+            <div>
+                <input type="checkbox" id="shuffleMode">
+                <label for="shuffleMode">Shuffle mode</label>
+            </div>
+            <div>
+                <input type="checkbox" id="loopMode" checked="">
+                <label for="loopMode">Loop current song</label>
+            </div>
+        </div>
+    </div>
+
+    
+    
